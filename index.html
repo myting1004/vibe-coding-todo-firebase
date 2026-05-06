@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할일 앱</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">할일 목록</h1>
+      <p class="app__subtitle">오늘 해야 할 일을 정리해보세요</p>
+    </header>
+
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <input
+        type="text"
+        id="todo-input"
+        class="todo-form__input"
+        placeholder="할일을 입력하세요"
+        maxlength="200"
+        required
+      />
+      <button type="submit" class="todo-form__submit">추가</button>
+    </form>
+
+    <section class="todo-stats" aria-live="polite">
+      <span id="todo-count" class="todo-stats__count">0</span>개의 할일
+      <span class="todo-stats__divider">·</span>
+      <span id="todo-done" class="todo-stats__done">0</span>개 완료
+    </section>
+
+    <ul id="todo-list" class="todo-list" aria-label="할일 목록"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>
+      아직 할일이 없어요. 첫 번째 할일을 추가해보세요!
+    </p>
+  </main>
+
+  <template id="todo-item-template">
+    <li class="todo-item">
+      <label class="todo-item__check">
+        <input type="checkbox" class="todo-item__checkbox" />
+        <span class="todo-item__checkmark" aria-hidden="true"></span>
+      </label>
+      <span class="todo-item__text"></span>
+      <input type="text" class="todo-item__edit" maxlength="200" hidden />
+      <div class="todo-item__actions">
+        <button type="button" class="todo-item__btn todo-item__btn--edit" aria-label="수정">수정</button>
+        <button type="button" class="todo-item__btn todo-item__btn--delete" aria-label="삭제">삭제</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
